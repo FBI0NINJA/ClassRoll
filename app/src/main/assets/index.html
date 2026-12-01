@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0f1b2d">
+<title>ClassRoll</title>
+<style>
+:root{--bg:#0f1b2d;--card:#172840;--card2:#1d3150;--ink:#eef3fb;--mute:#8da2c0;--acc:#ffb547;--ok:#3ecf8e;--late:#f5c451;--no:#ff6b6b;--line:#274066}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+body{display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding-top:env(safe-area-inset-top)}
+header{padding:16px 18px 10px;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#ffb547,#ff7a45);display:grid;place-items:center;color:#1a1100;font-weight:900;font-size:20px}
+h1{font-size:20px;margin:0;letter-spacing:.3px}
+.sub{font-size:12px;color:var(--mute)}
+.sp{flex:1}
+.ib{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600}
+.tabs{display:flex;gap:8px;padding:4px 18px 10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;padding:8px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-weight:700;font-size:14px}
+.tab.on{background:var(--acc);color:#241600;border-color:var(--acc)}
+.datebar{display:flex;align-items:center;gap:8px;padding:0 18px 10px}
+.datebar .d{flex:1;text-align:center;font-weight:700}
+.datebar .d small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 18px 12px}
+.st{background:var(--card);border-radius:14px;padding:9px 6px;text-align:center}
+.st b{display:block;font-size:20px}.st span{font-size:11px;color:var(--mute)}
+.st.p b{color:var(--ok)}.st.l b{color:var(--late)}.st.a b{color:var(--no)}
+main{flex:1;overflow-y:auto;padding:0 18px 100px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:8px;border:1px solid transparent}
+.row.p{border-color:#2a7a58}.row.l{border-color:#8a6d1e}.row.a{border-color:#8a3a3a}
+.av{width:38px;height:38px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:800;color:var(--acc);flex:none}
+.nm{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.chip{flex:none;min-width:66px;padding:9px 6px;border-radius:12px;border:0;font-weight:800;font-size:12px;background:var(--card2);color:var(--mute)}
+.chip.p{background:var(--ok);color:#06251a}.chip.l{background:var(--late);color:#2a1f00}.chip.a{background:var(--no);color:#2b0505}
+.pts{display:flex;align-items:center;gap:4px;flex:none}
+.pts button{width:30px;height:30px;border-radius:50%;border:0;background:var(--card2);color:var(--ink);font-size:18px;font-weight:800}
+.pts b{min-width:26px;text-align:center;color:var(--acc)}
+.bar{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;display:flex;gap:8px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.bar button{flex:1;padding:14px 8px;border-radius:14px;border:0;font-weight:800;font-size:14px;background:var(--card2);color:var(--ink)}
+.bar .main{background:var(--acc);color:#241600}
+.empty{text-align:center;color:var(--mute);padding:50px 20px;line-height:1.7}
+.empty .big{font-size:44px}
+.sheet{position:fixed;inset:0;background:rgba(5,10,20,.7);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.on{display:flex}
+.panel{width:100%;max-width:560px;background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto}
+.panel h2{margin:0 0 12px;font-size:18px}
+.panel input,.panel textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font-size:16px;margin-bottom:10px;font-family:inherit}
+.panel textarea{min-height:140px}
+.panel .btns{display:flex;gap:8px}
+.panel .btns button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:800;background:var(--card2);color:var(--ink);font-size:15px}
+.panel .btns .go{background:var(--acc);color:#241600}
+.panel .btns .del{background:#4a2530;color:#ffb3b3}
+.pick{text-align:center;padding:10px 0 18px}
+.pick .who{font-size:30px;font-weight:900;color:var(--acc);padding:22px 0}
+.menu button{display:block;width:100%;text-align:start;padding:14px;border-radius:12px;border:0;background:var(--card2);color:var(--ink);font-size:15px;font-weight:700;margin-bottom:8px}
+.by{text-align:center;color:var(--mute);font-size:11px;padding:6px 0 0}
+[dir=rtl] .tabs,[dir=rtl] header{direction:rtl}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">C</div>
+  <div><h1>ClassRoll</h1><div class="sub" data-t="tag"></div></div>
+  <div class="sp"></div>
+  <button class="ib" id="menuBtn">⋯</button>
+</header>
+<div class="tabs" id="tabs"></div>
+<div class="datebar">
+  <button class="ib" id="prev">‹</button>
+  <div class="d" id="dlab"></div>
+  <button class="ib" id="next">›</button>
+</div>
+<div class="stats" id="stats"></div>
+<main id="list"></main>
+<div class="bar">
+  <button id="pickBtn" data-t="pick"></button>
+  <button id="allP" data-t="allp"></button>
+  <button class="main" id="addBtn" data-t="add"></button>
+</div>
+
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+
+<script>
+var T={
+ en:{tag:"Attendance and class points, offline",pick:"Pick someone",allp:"All present",add:"+ Students",P:"Present",L:"Late",A:"Absent",none:"Mark",today:"Today",
+  noclass:"No class yet",noclassTxt:"Create your first class, then paste your student names.",newclass:"New class",cname:"Class name (e.g. 3B Maths)",save:"Save",cancel:"Cancel",
+  addst:"Add students",paste:"One name per line",addbtn:"Add",rename:"Rename class",del:"Delete class",delq:"Delete this class and all its records?",
+  exp:"Share this month as CSV",lang:"العربية",pk:"Picked",again:"Pick again",close:"Close",remove:"Remove student",edit:"Edit student",
+  nostud:"No students yet",nostudTxt:"Tap “+ Students” and paste the names.",resetpts:"Reset all points",resetq:"Set all points back to 0?",pts:"pts",
+  stud:"Students",dayhdr:"Present / Late / Absent",by:"إنشاء أحمد سيد · Works offline · Data stays on this phone",cls:"Classes",export:"Export",name:"Student name",nm:"Name"},
+ ar:{tag:"الحضور ونقاط الفصل، بدون إنترنت",pick:"اختار طالب",allp:"الكل حاضر",add:"+ طلاب",P:"حاضر",L:"متأخر",A:"غائب",none:"سجّل",today:"النهارده",
+  noclass:"لسه مفيش فصل",noclassTxt:"اعمل أول فصل، وبعدين الصق أسماء الطلاب.",newclass:"فصل جديد",cname:"اسم الفصل (مثلا 3ب رياضيات)",save:"حفظ",cancel:"إلغاء",
+  addst:"إضافة طلاب",paste:"اسم في كل سطر",addbtn:"إضافة",rename:"تغيير اسم الفصل",del:"حذف الفصل",delq:"تحذف الفصل ده وكل سجلاته؟",
+  exp:"شارك الشهر ده CSV",lang:"English",pk:"الاختيار",again:"اختار تاني",close:"إغلاق",remove:"حذف الطالب",edit:"تعديل الطالب",
+  nostud:"مفيش طلاب",nostudTxt:"دوس على «+ طلاب» والصق الأسماء.",resetpts:"تصفير كل النقاط",resetq:"ترجّع كل النقاط لصفر؟",pts:"نقطة",
+  stud:"الطلاب",dayhdr:"حاضر / متأخر / غائب",by:"إنشاء أحمد سيد · يشتغل بدون إنترنت · البيانات على الموبايل بس",cls:"الفصول",export:"تصدير",name:"اسم الطالب",nm:"الاسم"}
+};
+var KEY="classroll.v1";
+var S=load();
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.classes)return d}catch(e){}return{lang:(navigator.language||"en").indexOf("ar")==0?"ar":"en",classes:[],cur:null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function t(k){return T[S.lang][k]||k}
+function uid(){return Math.random().toString(36).slice(2,9)}
+var day=new Date();
+function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+function cls(){return S.classes.filter(function(c){return c.id==S.cur})[0]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var $=function(i){return document.getElementById(i)};
+
+function render(){
+  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=="ar"?"rtl":"ltr";
+  [].forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=t(e.getAttribute("data-t"))});
+  var tb=$("tabs");tb.innerHTML="";
+  S.classes.forEach(function(c){var b=document.createElement("button");b.className="tab"+(c.id==S.cur?" on":"");b.textContent=c.name;b.onclick=function(){S.cur=c.id;save();render()};tb.appendChild(b)});
+  var nb=document.createElement("button");nb.className="tab";nb.textContent="+ "+t("newclass");nb.onclick=newClass;tb.appendChild(nb);
+  var c=cls();
+  var isToday=iso(day)==iso(new Date());
+  var loc=S.lang=="ar"?"ar-EG":"en-GB";
+  $("dlab").innerHTML=(isToday?t("today"):"")+"<small>"+day.toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+"</small>";
+  var L=$("list");L.innerHTML="";
+  if(!c){$("stats").innerHTML="";L.innerHTML='<div class="empty"><div class="big">📋</div><b>'+t("noclass")+'</b><br>'+t("noclassTxt")+'</div>';return}
+  var a=(c.att[iso(day)]=c.att[iso(day)]||{});
+  var n={p:0,l:0,a:0};
+  c.students.forEach(function(s){if(a[s.id])n[a[s.id]]++});
+  $("stats").innerHTML='<div class="st"><b>'+c.students.length+'</b><span>'+t("stud")+'</span></div>'+
+    '<div class="st p"><b>'+n.p+'</b><span>'+t("P")+'</span></div><div class="st l"><b>'+n.l+'</b><span>'+t("L")+'</span></div><div class="st a"><b>'+n.a+'</b><span>'+t("A")+'</span></div>';
+  if(!c.students.length){L.innerHTML='<div class="empty"><div class="big">🧑‍🎓</div><b>'+t("nostud")+'</b><br>'+t("nostudTxt")+'</div>';return}
+  c.students.forEach(function(s){
+    var st=a[s.id]||"";
+    var r=document.createElement("div");r.className="row "+st;
+    r.innerHTML='<div class="av">'+esc(s.name.trim().charAt(0).toUpperCase())+'</div><div class="nm">'+esc(s.name)+'</div>'+
+     '<div class="pts"><button data-m>−</button><b>'+(s.points||0)+'</b><button data-p>+</button></div>'+
+     '<button class="chip '+st+'">'+(st?t(st.toUpperCase()):t("none"))+'</button>';
+    r.querySelector(".chip").onclick=function(){var o={"":"p",p:"l",l:"a",a:""};var nx=o[a[s.id]||""];if(nx)a[s.id]=nx;else delete a[s.id];save();render()};
+    r.querySelector("[data-p]").onclick=function(){s.points=(s.points||0)+1;save();render()};
+    r.querySelector("[data-m]").onclick=function(){s.points=(s.points||0)-1;save();render()};
+    r.querySelector(".nm").onclick=function(){editStudent(s)};
+    L.appendChild(r);
+  });
+  var f=document.createElement("div");f.className="by";f.textContent=t("by");L.appendChild(f);
+}
+function sheet(html){$("panel").innerHTML=html;$("sheet").classList.add("on")}
+function closeSheet(){$("sheet").classList.remove("on")}
+$("sheet").onclick=function(e){if(e.target==this)closeSheet()};
+function newClass(){
+  sheet('<h2>'+t("newclass")+'</h2><input id="cn" placeholder="'+esc(t("cname"))+'"><div class="btns"><button id="x">'+t("cancel")+'</button><button class="go" id="ok">'+t("save")+'</button></div>');
+  $("x").onclick=closeSheet;
+  $("ok").onclick=function(){var v=$("cn").value.trim();if(!v)return;var c={id:uid(),name:v,students:[],att:{}};S.classes.push(c);S.cur=c.id;save();closeSheet();render()};
+  setTimeout(function(){$("cn").focus()},50);
+}
+$("addBtn").onclick=function(){
+  if(!cls()){newClass();return}
+  sheet('<h2>'+t("addst")+'</h2><textarea id="nn" placeholder="'+esc(t("paste"))+'"></textarea><div class="btns"><button id="x">'+t("cancel")+'</button><button class="go" id="ok">'+t("addbtn")+'</button></div>');
+  $("x").onclick=closeSheet;
+  $("ok").onclick=function(){
+    $("nn").value.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean).forEach(function(n){cls().students.push({id:uid(),name:n,points:0})});
+    save();closeSheet();render()};
+};
+function editStudent(s){
+  sheet('<h2>'+t("edit")+'</h2><input id="en" value="'+esc(s.name)+'"><div class="btns"><button class="del" id="d">'+t("remove")+'</button><button class="go" id="ok">'+t("save")+'</button></div>');
+  $("ok").onclick=function(){var v=$("en").value.trim();if(v)s.name=v;save();closeSheet();render()};
+  $("d").onclick=function(){var c=cls();c.students=c.students.filter(function(x){return x!==s});save();closeSheet();render()};
+}
+$("allP").onclick=function(){var c=cls();if(!c)return;var a=(c.att[iso(day)]=c.att[iso(day)]||{});c.students.forEach(function(s){if(!a[s.id])a[s.id]="p"});save();render()};
+$("prev").onclick=function(){day=new Date(day.getTime()-864e5);render()};
+$("next").onclick=function(){day=new Date(day.getTime()+864e5);render()};
+$("pickBtn").onclick=function(){
+  var c=cls();if(!c||!c.students.length)return;
+  var a=c.att[iso(day)]||{};
+  var pool=c.students.filter(function(s){return a[s.id]!="a"});if(!pool.length)pool=c.students;
+  function go(){
+    var s=pool[Math.floor(Math.random()*pool.length)];
+    sheet('<div class="pick"><div class="sub">'+t("pk")+'</div><div class="who">'+esc(s.name)+'</div></div><div class="btns"><button id="x">'+t("close")+'</button><button class="go" id="ag">'+t("again")+'</button></div>');
+    $("x").onclick=closeSheet;$("ag").onclick=go;
+  }
+  go();
+};
+$("menuBtn").onclick=function(){
+  var c=cls();
+  sheet('<h2>ClassRoll</h2><div class="menu">'+
+    '<button id="m1">'+t("lang")+'</button>'+
+    (c?'<button id="m2">'+t("exp")+'</button><button id="m3">'+t("rename")+'</button><button id="m4">'+t("resetpts")+'</button><button id="m5">'+t("del")+'</button>':'')+
+    '</div><div class="btns"><button id="x">'+t("close")+'</button></div>');
+  $("x").onclick=closeSheet;
+  $("m1").onclick=function(){S.lang=S.lang=="ar"?"en":"ar";save();closeSheet();render()};
+  if(c){
+    $("m2").onclick=function(){exportCsv();closeSheet()};
+    $("m3").onclick=function(){sheet('<h2>'+t("rename")+'</h2><input id="rn" value="'+esc(c.name)+'"><div class="btns"><button id="x">'+t("cancel")+'</button><button class="go" id="ok">'+t("save")+'</button></div>');$("x").onclick=closeSheet;$("ok").onclick=function(){var v=$("rn").value.trim();if(v)c.name=v;save();closeSheet();render()}};
+    $("m4").onclick=function(){if(confirm(t("resetq"))){c.students.forEach(function(s){s.points=0});save();closeSheet();render()}};
+    $("m5").onclick=function(){if(confirm(t("delq"))){S.classes=S.classes.filter(function(x){return x!==c});S.cur=S.classes.length?S.classes[0].id:null;save();closeSheet();render()}};
+  }
+};
+function exportCsv(){
+  var c=cls();if(!c)return;
+  var ym=iso(day).slice(0,7);
+  var days=Object.keys(c.att).filter(function(d){return d.indexOf(ym)==0}).sort();
+  var q=function(x){return '"'+String(x).replace(/"/g,'""')+'"'};
+  var rows=[[t("nm")].concat(days).concat(["P","L","A","Points"])];
+  c.students.forEach(function(s){
+    var cnt={p:0,l:0,a:0};
+    var r=[s.name].concat(days.map(function(d){var v=(c.att[d]||{})[s.id]||"";if(v)cnt[v]++;return v.toUpperCase()}));
+    rows.push(r.concat([cnt.p,cnt.l,cnt.a,s.points||0]));
+  });
+  var csv="\ufeff"+rows.map(function(r){return r.map(q).join(",")}).join("\n");
+  if(window.Android&&Android.shareText){Android.shareText(c.name+" "+ym+".csv",csv)}
+  else{var a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);a.download=c.name+" "+ym+".csv";a.click()}
+}
+if(location.search.indexOf("demo")>=0&&!S.classes.length){
+  var names=["Omar Hassan","Mariam Adel","Youssef Khaled","Nour Ibrahim","Salma Mostafa","Karim Ahmed","Hana Tarek","Ali Mahmoud","Farida Samir","Mazen Walid"];
+  var c1={id:"d1",name:"3B Maths",students:names.map(function(n,i){return{id:"s"+i,name:n,points:[5,3,8,2,6,0,4,7,1,3][i]}}),att:{}};
+  var a={};["p","p","l","p","a","p","p","l","p","p"].forEach(function(v,i){a["s"+i]=v});c1.att[iso(day)]=a;
+  S.classes=[c1,{id:"d2",name:"2A Algebra",students:[],att:{}}];S.cur="d1";
+  if(location.search.indexOf("ar")>=0)S.lang="ar";
+}
+render();
+if(location.search.indexOf('pick')>=0)setTimeout(function(){$('pickBtn').click()},100);
+</script>
+</body>
+</html>
